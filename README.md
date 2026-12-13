@@ -11,7 +11,7 @@ A scalable, modular REST API for managing community events, booking tickets with
 | Live deployment | https://YOUR-APP.vercel.app |
 | Base API URL | https://YOUR-APP.vercel.app/api/v1 |
 | Interview video | https://YOUR-VIDEO-LINK |
-| GitHub repository | https://github.com/YOUR-USERNAME/eventhive |
+| GitHub repository | https://github.com/mhskdr/assignment-2-eventhive.git |
   
 > Replace the placeholder links above before submitting.
   
@@ -67,13 +67,14 @@ eventhive/
 │   │   ├── auth.middleware.ts
 │   │   ├── validate.middleware.ts
 │   │   ├── notFound.middleware.ts
-│   │   └── error.middleware.ts
+│   │   └── globalErrorHandler.ts
 │   ├── types/
-│   │   └── express.d.ts
+│   │   ├── index.ts
+│   │   └── 
 │   ├── utils/
-│   │   ├── AppError.ts
-│   │   ├── response.ts
-│   │   └── parseId.ts
+│   │   ├── 
+│   │   ├── 
+│   │   └── 
 │   └── modules/
 │       ├── auth/
 │       │   ├── auth.route.ts
@@ -90,7 +91,7 @@ eventhive/
 │           ├── booking.controller.ts
 │           ├── booking.service.ts
 │           └── booking.validation.ts
-├── .env.example
+├── .env
 ├── .gitignore
 ├── vercel.json
 ├── package.json
@@ -105,42 +106,19 @@ eventhive/
   
 ### Prerequisites
   
-- Node.js 22.x or later
+- Node.js lts
 - A PostgreSQL database (this project uses [Neon](https://neon.tech))
 - npm
   
 ### 1. Clone and install
   
 ```bash
-git clone https://github.com/YOUR-USERNAME/eventhive.git
-cd eventhive
-npm install
+git clone https://github.com/mhskdr/assignment-2-eventhive.git
+cd assignment-2-eventhive
+npm i
 ```
   
-### 2. Configure environment variables
-  
-Create .env file and fill in your values:
-
-```env
-DATABASE_URL=your db URL
-JWT_SECRET=replace_with_a_long_random_secret
-JWT_EXPIRES_IN=7d
-PORT=4000
-```
-
-### 3. Run the server
-  
-```bash
-npm run dev        # development with auto-reload
-npm run build      # type-check
-npm start          # run once
-```
-  
-The API is now available at `http://localhost:4000/api/v1`.
-  
----
-  
-## Environment Variables
+### 2. Configure Environment Variables
   
 Create a `.env` file in the project root (see example below):
   
@@ -157,6 +135,16 @@ PORT=4000
 | `JWT_SECRET` | Secret used to sign and verify JWTs |
 | `JWT_EXPIRES_IN` | Token lifetime, for example `7d` |
 | `PORT` | Local server port |
+  
+### 3. Run the server
+  
+```bash
+npm run dev        # development with auto-reload
+npm run build      # type-check
+npm start          # run once
+```
+  
+The Server is now available at `http://localhost:4000`.
   
 ---
   
