@@ -3,7 +3,7 @@ import express, {
   type Request,
   type Response,
 } from "express";
-import globalErrorHandler from "./middleware/globalErrorHandler";
+import globalErrorHandler from "./middleware/error.middleware";
 
 // import cors from "cors";
 // import cookieParser from "cookie-parser";

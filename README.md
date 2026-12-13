@@ -46,35 +46,36 @@ EventHive lets organizers publish events and lets any authenticated user book ti
 | Express | Web framework (feature-based, layered: route → controller → service) |
 | PostgreSQL (Neon) | Database, accessed with the native `pg` Pool driver (no ORM) |
 | Raw parameterized SQL | All queries use `$1, $2, ...` placeholders |
-| bcrypt | Password hashing (10 salt rounds) |
+| bcryptjs | Password hashing (10 salt rounds) |
 | jsonwebtoken | JWT generation and verification |
+| Custom validation middleware | Body, query and path parameter validation (`*.validation.ts` + `validate.middleware.ts`) |
 | Vercel | Deployment |
   
 ---
   
 ## Project Structure
   
-```json
+```text
 eventhive/
 ├── src/
 │   ├── app.ts
 │   ├── server.ts
 │   ├── config/
 │   │   └── index.ts
-│   ├── db
-│   │   └── index.ts
+│   ├── db/
+│   │   └── index.ts              # Pool, table creation, withTransaction helper
 │   ├── middleware/
-│   │   ├── auth.middleware.ts
+│   │   ├── auth.middleware.ts    # authenticate (JWT) + authorize (role)
 │   │   ├── validate.middleware.ts
 │   │   ├── notFound.middleware.ts
-│   │   └── globalErrorHandler.ts
+│   │   └── error.middleware.ts
 │   ├── types/
-│   │   ├── index.ts
-│   │   └── 
+│   │   ├── index.ts              # USER_ROLE, UserRole, AuthUser
+│   │   └── express.d.ts          # adds req.user to Express Request
 │   ├── utils/
-│   │   ├── 
-│   │   ├── 
-│   │   └── 
+│   │   ├── AppError.ts
+│   │   ├── sendResponse.ts
+│   │   └── validation.ts         # reusable field validators
 │   └── modules/
 │       ├── auth/
 │       │   ├── auth.route.ts
@@ -91,7 +92,7 @@ eventhive/
 │           ├── booking.controller.ts
 │           ├── booking.service.ts
 │           └── booking.validation.ts
-├── .env
+├── .env.example
 ├── .gitignore
 ├── vercel.json
 ├── package.json
@@ -120,8 +121,14 @@ npm i
   
 ### 2. Configure Environment Variables
   
-Create a `.env` file in the project root (see example below):
-  
+Copy `.env.example` to `.env` in the project root and fill in your values:
+
+```bash
+cp .env.example .env
+```
+
+`.env.example`:
+
 ```env
 DATABASE_URL=postgresql://USER:PASSWORD@ep-xxxx-pooler.REGION.aws.neon.tech/neondb?sslmode=require
 JWT_SECRET=replace_with_a_long_random_secret
@@ -139,12 +146,13 @@ PORT=4000
 ### 3. Run the server
   
 ```bash
-npm run dev        # development with auto-reload
-npm run build      # type-check
-npm start          # run once
+npm run dev          # development with auto-reload
+npm run typecheck    # strict TypeScript check (tsc --noEmit)
+npm run build        # bundle to dist/ with tsup
+npm start            # run the built server (node dist/server.js)
 ```
   
-The Server is now available at `http://localhost:4000`.
+The server is now available at `http://localhost:4000`. Tables are created automatically on startup (`CREATE TABLE IF NOT EXISTS`).
   
 ---
   
@@ -672,8 +680,9 @@ An empty list returns `200` with `"data": []`.
 1. Push the repository to GitHub.
 2. Import the repo in Vercel.
 3. Add `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, and `PORT` under **Project → Settings → Environment Variables**.
-4. Set the Node.js version to 22.x.
-5. Deploy. All routes are rewritten to the Express app through `api/index.ts` and `vercel.json`.
+4. Node.js 22.x is selected through `engines` in `package.json`.
+5. Set the build command to `npm run build` (it bundles `src/server.ts` into `dist/server.js`).
+6. Deploy. `vercel.json` routes every request to `dist/server.js`, which exports the Express app (it only calls `listen` when not running on Vercel).
   
 ---
   
