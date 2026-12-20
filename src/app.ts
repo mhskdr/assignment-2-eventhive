@@ -14,7 +14,8 @@ import globalErrorHandler from "./middleware/error.middleware";
 const app: Application = express();
 
 const corsOptions = {
-  origin: ["http://localhost:4000"],
+  origin: ["http://localhost:4000",
+    "https://event-hive-lac-beta.vercel.app"],
   optionsSuccessStatus: 200,
 };
 

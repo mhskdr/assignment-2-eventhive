@@ -8,8 +8,8 @@ A scalable, modular REST API for managing community events, booking tickets with
   
 | Item | Link |
 | --- | --- |
-| Live deployment | https://YOUR-APP.vercel.app |
-| Base API URL | https://YOUR-APP.vercel.app/api/v1 |
+| Live deployment | https://event-hive-lac-beta.vercel.app |
+| Base API URL | https://event-hive-lac-beta.vercel.app/api/v1 |
 | Interview video | https://YOUR-VIDEO-LINK |
 | GitHub repository | https://github.com/mhskdr/assignment-2-eventhive.git |
   
