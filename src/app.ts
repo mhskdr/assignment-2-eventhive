@@ -3,11 +3,12 @@ import express, {
   type Request,
   type Response,
 } from "express";
+// import cors from "cors";
+import notFound from "./middleware/notFound.middleware";
 import globalErrorHandler from "./middleware/error.middleware";
 
-// import cors from "cors";
-// import cookieParser from "cookie-parser";
 const app: Application = express();
+// import cookieParser from "cookie-parser";
 
 // const corsOptions = {
 //   origin: ["http://localhost:4000"],
@@ -17,7 +18,6 @@ const app: Application = express();
 // app.use(cors(corsOptions));
 // app.use(cookieParser());
 app.use(express.json());
-app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (req: Request, res: Response) => {
@@ -28,5 +28,6 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
+app.use(notFound);
 app.use(globalErrorHandler);
 export default app;

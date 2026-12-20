@@ -2,7 +2,6 @@ import app from "./app";
 import config from "./config";
 import { initDB } from "./db";
 
-// Make sure the tables exist. On Vercel (serverless) this runs once per cold start.
 const dbReady = initDB();
 
 const main = async () => {

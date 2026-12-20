@@ -8,7 +8,8 @@ const config = {
   port: process.env.PORT,
   connection_string: process.env.DATABASE_URL as string,
   jwt_secret: process.env.JWT_SECRET as string,
-  refresh_secret: process.env.JWT_REFRESH_SECRET as string,
+  jwt_expires_in: process.env.JWT_EXPIRES_IN || "7d",
+  salt_rounds: process.env.SALT_ROUNDS ? parseInt(process.env.SALT_ROUNDS) : 10,
 };
 
 export default config;
