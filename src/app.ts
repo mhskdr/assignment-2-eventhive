@@ -3,22 +3,25 @@ import express, {
   type Request,
   type Response,
 } from "express";
-// import cors from "cors";
+import cors from "cors";
+// import cookieParser from "cookie-parser";
+import { authRoute } from "./modules/auth/auth.route";
 import notFound from "./middleware/notFound.middleware";
 import globalErrorHandler from "./middleware/error.middleware";
 
 const app: Application = express();
-// import cookieParser from "cookie-parser";
 
-// const corsOptions = {
-//   origin: ["http://localhost:4000"],
-//   optionsSuccessStatus: 200,
-// };
+const corsOptions = {
+  origin: ["http://localhost:4000"],
+  optionsSuccessStatus: 200,
+};
 
-// app.use(cors(corsOptions));
+app.use(cors(corsOptions));
 // app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use("/api/v1/auth", authRoute);
 
 app.get("/", (req: Request, res: Response) => {
   res.status(200).json({
