@@ -10,8 +10,8 @@ A scalable, modular REST API for managing community events, booking tickets with
 | --- | --- |
 | Live deployment | https://event-hive-lac-beta.vercel.app |
 | Base API URL | https://event-hive-lac-beta.vercel.app/api/v1 |
-| Interview video | https://drive.google.com/file/d/1kWwJAEKlDvoPyBP_lpx8oGCNXqx_9v-n/view?usp=drive_link |
-| Interview video | https://drive.google.com/file/d/1BJwfuNXYLmA2K-XrR4gkFIkjAEWEprxN/view?usp=drive_link |
+| Interview video | [Question 1: JWT Authentication Flow](https://drive.google.com/file/d/1BJwfuNXYLmA2K-XrR4gkFIkjAEWEprxN/view?usp=drive_link) |
+| Interview video | [Qusestion 2: Role-Based Authorization](https://drive.google.com/file/d/1kWwJAEKlDvoPyBP_lpx8oGCNXqx_9v-n/view?usp=drive_link) |
 | GitHub repository | https://github.com/mhskdr/assignment-2-eventhive.git |
   
 > Replace the placeholder links above before submitting.
