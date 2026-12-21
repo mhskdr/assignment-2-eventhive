@@ -14,8 +14,6 @@ A scalable, modular REST API for managing community events, booking tickets with
 | Interview video | [Qusestion 2: Role-Based Authorization](https://drive.google.com/file/d/1kWwJAEKlDvoPyBP_lpx8oGCNXqx_9v-n/view?usp=drive_link) |
 | GitHub repository | https://github.com/mhskdr/assignment-2-eventhive.git |
   
-> Replace the placeholder links above before submitting.
-  
 ---
   
 ## Project Overview
