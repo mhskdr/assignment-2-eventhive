@@ -61,7 +61,7 @@ const getSingleEventFromDB = async (id: number) => {
 };
 
 const updateEventFromDB = async (id: number, userId: number, body: any) => {
-  // 1. the event must exist (404), 2. the user must own it (403)
+  
   const found = await pool.query("SELECT * FROM events WHERE id = $1", [id]);
   const event = found.rows[0];
   if (!event) {
@@ -71,9 +71,6 @@ const updateEventFromDB = async (id: number, userId: number, body: any) => {
     throw new AppError(403, "Forbidden: you can only update your own events");
   }
 
-  // Build "SET title = $1, price = $2 ..." only for the fields that were sent.
-  // The column names come from this fixed list (never from the user),
-  // and the values are always passed as $1, $2 ... so SQL injection is impossible.
   const columns = ["title", "description", "category", "date", "location", "price"];
   const sets: string[] = [];
   const values: any[] = [];
@@ -86,7 +83,6 @@ const updateEventFromDB = async (id: number, userId: number, body: any) => {
     }
   }
 
-  // Seat rule: available_seats = new total_seats - tickets already sold
   if (body.total_seats !== undefined) {
     const soldResult = await pool.query(
       `SELECT COALESCE(SUM(tickets_booked), 0)::int AS sold
@@ -130,7 +126,6 @@ const deleteEventFromDB = async (id: number, userId: number) => {
     throw new AppError(403, "Forbidden: you can only delete your own events");
   }
 
-  // an event with confirmed bookings cannot be deleted
   const confirmed = await pool.query(
     "SELECT COUNT(*)::int AS count FROM bookings WHERE event_id = $1 AND status = 'confirmed'",
     [id],
@@ -139,7 +134,6 @@ const deleteEventFromDB = async (id: number, userId: number) => {
     throw new AppError(400, "Event cannot be deleted because it has confirmed bookings");
   }
 
-  // cancelled bookings are removed automatically (ON DELETE CASCADE)
   await pool.query("DELETE FROM events WHERE id = $1", [id]);
 };
 

@@ -21,7 +21,6 @@ const signupUserIntoDB = async (body: any) => {
     );
     return result.rows[0];
   } catch (error: any) {
-    // 23505 = the email already exists (UNIQUE constraint)
     if (error.code === "23505") {
       throw new AppError(409, "Email is already registered");
     }
@@ -35,7 +34,6 @@ const loginUserIntoDB = async (body: any) => {
   const result = await pool.query("SELECT * FROM users WHERE email = $1", [email]);
   const user = result.rows[0];
 
-  // same message for "no user" and "wrong password"
   if (!user) {
     throw new AppError(401, "Invalid email or password");
   }

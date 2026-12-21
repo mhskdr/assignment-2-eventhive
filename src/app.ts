@@ -4,7 +4,6 @@ import express, {
   type Response,
 } from "express";
 import cors from "cors";
-// import cookieParser from "cookie-parser";
 import { authRoute } from "./modules/auth/auth.route";
 import { eventRoute } from "./modules/event/event.route";
 import { bookingRoute } from "./modules/booking/booking.route";
@@ -20,7 +19,6 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
-// app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

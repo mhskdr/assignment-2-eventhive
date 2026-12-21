@@ -11,7 +11,6 @@ const isWholeNumber = (v: unknown, min: number) =>
 const isPrice = (v: unknown) =>
   typeof v === "number" && v >= 0 && v <= 99999999.99;
 
-// must look like 2026-12-10 or 2026-12-10T10:00:00.000Z
 const isDate = (v: unknown) =>
   typeof v === "string" &&
   /^\d{4}-\d{2}-\d{2}/.test(v.trim()) &&
@@ -27,7 +26,7 @@ const throwIfErrors = (errors: FieldError[]) => {
 };
 
 // ---------- path parameter ----------
-// "5" -> 5      "abc", "0", "-1", "1.5" -> 400 error
+
 export const parseId = (value: unknown): number => {
   if (typeof value !== "string" || !/^[1-9]\d{0,9}$/.test(value)) {
     throw new AppError(400, "Validation Error", [

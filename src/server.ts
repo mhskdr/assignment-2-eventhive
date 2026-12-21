@@ -11,7 +11,6 @@ const main = async () => {
   });
 };
 
-// On Vercel the platform invokes the exported app; locally we start a server.
 if (!process.env["VERCEL"]) {
   main();
 }
