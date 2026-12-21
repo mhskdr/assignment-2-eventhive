@@ -10,7 +10,8 @@ A scalable, modular REST API for managing community events, booking tickets with
 | --- | --- |
 | Live deployment | https://event-hive-lac-beta.vercel.app |
 | Base API URL | https://event-hive-lac-beta.vercel.app/api/v1 |
-| Interview video | https://YOUR-VIDEO-LINK |
+| Interview video | https://drive.google.com/file/d/1kWwJAEKlDvoPyBP_lpx8oGCNXqx_9v-n/view?usp=drive_link |
+| Interview video | https://drive.google.com/file/d/1BJwfuNXYLmA2K-XrR4gkFIkjAEWEprxN/view?usp=drive_link |
 | GitHub repository | https://github.com/mhskdr/assignment-2-eventhive.git |
   
 > Replace the placeholder links above before submitting.
@@ -259,20 +260,20 @@ The `errors` array is optional for business-rule failures. Stack traces and raw 
   
 ## API Endpoints (10)
   
-Base path: `/api/v1`
+Base path: `https://event-hive-lac-beta.vercel.app`
   
 | # | Method | Endpoint | Access |
 | --- | --- | --- | --- |
-| 1 | POST | `/auth/signup` | Public |
-| 2 | POST | `/auth/login` | Public |
-| 3 | POST | `/events` | Organizer |
-| 4 | GET | `/events` | Public |
-| 5 | GET | `/events/:id` | Public |
-| 6 | PATCH | `/events/:id` | Organizer (owner) |
-| 7 | DELETE | `/events/:id` | Organizer (owner) |
-| 8 | POST | `/bookings` | Attendee or organizer |
-| 9 | GET | `/bookings` | Any authenticated user |
-| 10 | PATCH | `/bookings/:id/cancel` | Booking owner |
+| 1 | POST | `/api/v1/auth/signup` | Public |
+| 2 | POST | `/api/v1/auth/login` | Public |
+| 3 | POST | `/api/v1/events` | Organizer |
+| 4 | GET | `/api/v1/events` | Public |
+| 5 | GET | `/api/v1/events/:id` | Public |
+| 6 | PATCH | `/api/v1/events/:id` | Organizer (owner) |
+| 7 | DELETE | `/api/v1/events/:id` | Organizer (owner) |
+| 8 | POST | `/api/v1/bookings` | Attendee or organizer |
+| 9 | GET | `/api/v1/bookings` | Any authenticated user |
+| 10 | PATCH | `/api/v1/bookings/:id/cancel` | Booking owner |
   
 ---
   
